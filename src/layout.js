@@ -218,7 +218,7 @@ lounger(null,513,668,548,795,'+v');lounger(null,556,668,592,795,'+v');
  box(null,189,758,221,812,0.85,0.06,blk,false);const g=at(null,205,785);const hood=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.24,0.86,24,1,false,0,Math.PI),ssB);hood.rotation.set(0,0,Math.PI/2);hood.rotation.order='ZYX';hood.rotation.set(Math.PI/2,0,Math.PI/2,'ZYX');hood.position.set(0,0.91,0);hood.castShadow=true;g.add(hood);
  lb(g,0.3,1.0,0,0.03,0.03,0.6,mat.steel);box(null,189,818,215,846,0.85,0.03,ssB,false);box(null,189,724,215,752,0.85,0.03,ssB,false);}
 // white built-in benches along the parapet (photos)
-{const bw=M(0xf2f0eb,{roughness:.7});[[300,610],[630,925]].forEach(([a,b])=>{box(null,a,838,b,862,0.38,0.07,bw,true);box(null,a+4,840,a+9,860,-0.05,0.43,bw,false);box(null,b-9,840,b-4,860,-0.05,0.43,bw,false)})}
+{const bw=M(0xf2f0eb,{roughness:.7});[[684,862]].forEach(([a,b])=>{box(null,a,838,b,862,0.38,0.07,bw,true);box(null,a+4,840,a+9,860,-0.05,0.43,bw,false);box(null,b-9,840,b-4,860,-0.05,0.43,bw,false)})}
 {const g=at(null,630,700);lcy(g,0,-0.05,0,0.22,0.06,M(0xefefea));lcy(g,0,0,0,0.03,2.2,M(0xd8d8d4));lcy(g,0,1.0,0,0.12,1.3,M(0x5b5f5e,{roughness:.9}))}   // furled parasol on its base
 plantReal(null,200,640,1.2,'tall',FM2.ceramD);plantReal(null,955,640,1.1,'tall',FM2.ceramD);
 const furn=scene.children.slice(F0),furnSolids=solids.slice(S0),baseSolids=solids.slice(0,S0);
