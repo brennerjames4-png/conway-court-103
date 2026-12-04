@@ -43,7 +43,7 @@ wall(null,293,680,413,680,[[4,116,'slide',{top:2.3,frameless:1}]],10);
 wall(null,413,680,435,616,[[6,61,'win',{sill:0.45,top:2.3}]],10);
 // interior
 wall(null,550,200,550,394,[],6);                                         // kitchen / WC partition
-wall(null,550,327,608,327,[[5,53,'door',{s:1,h:'a'}]],6);                // WC door
+wall(null,550,327,608,327,[[10,56,'door',{s:1,h:'b'}]],6);               // WC door
 wall(null,654,247,654,336,[],IN);                                        // WC / bathroom
 wall(null,608,336,929,336,[[135,192,'door',{s:1,h:'b'}]],18);            // bedroom north wall, new door to the bathroom
 wall(null,616,336,616,609,[[30,85,'door',{s:-1,h:'a'}]],17);             // living / bedroom, existing door position
@@ -62,7 +62,7 @@ const HT=H-0.04;
 mc(650,199,850,199,1,10,5,193,0,HT);mc(654,247,654,336,-1,IN,0,78,0,HT);mc(608,336,929,336,-1,18,48,135,0,HT);mc(608,336,929,336,-1,18,192,236,0,HT);mc(608,336,929,336,-1,18,135,192,2.12,HT-2.12);
 mc(845,194,845,336,1,8,6,22,0,HT);mc(655,204,655,250,-1,0,0,46,0,HT);mc(845,194,845,336,1,8,64,132,0,HT);mc(845,194,845,336,1,8,22,64,0,1.2);mc(845,194,845,336,1,8,22,64,2.1,HT-2.1);
 // guest WC: microcement to 1.2 m
-mc(550,200,550,327,-1,6,3,124,0,1.2);mc(654,247,654,336,1,IN,3,78,0,1.2);
+mc(550,200,550,327,-1,6,3,124,0,HT);mc(654,247,654,336,1,IN,3,78,0,HT);mc(550,327,608,327,-1,6,1,10,0,HT);mc(550,327,608,327,-1,6,56,57.5,0,HT);mc(550,327,608,327,-1,6,10,56,2.12,HT-2.12);
 // kitchen splash (black quartz) behind the sink run
 {const sg=seg(null,208,191,596,191);const mm=M(0xffffff,{map:rep(T.trav,138*S/1.2,0.75/1.2),roughness:.7});slab(sg,128,266,(EX/2+0.6),0.012,0.92,0.75,mm,false)}
 // oak plank cladding on the kitchen side of the WC wall
@@ -108,12 +108,20 @@ function barStool(u,v){const g=at(null,u,v);const bk=M(0x141414,{roughness:.4,me
  [1.28,1.66,2.04].forEach((h,i)=>{box(null,229,316,245,402,h,0.045,oakK,false,false);box(null,231,318,244,400,h-0.002,0.006,led,false,false);
    const g=at(null,237,330+i*20);[[0,0.31,0x5a1e10],[0.12,0.28,0xb5822a],[0.24,0.34,0x6b2a14]].forEach(([dz,hh,col],k)=>{if((i+k)%3===2)return;lcy(g,0,h+0.045,dz+0.4*k,0.04,hh*0.7,M(col,{roughness:.1,transparent:true,opacity:.92}));lcy(g,0,h+0.045+hh*0.7,dz+0.4*k,0.015,hh*0.3,M(0x1a1a1a))})});}
 
-// ---------- guest WC ----------
-toilet(null,553,262,569,286,'-u');
-vanity(null,556,302,594,325,'+v',micro);
-box(null,612,252,651,292,0,1.72,M(0xf5f5f3,{roughness:.3}),true);
-[0.45,1.25].forEach(y=>{const w=W(611.6,272);const d=add(new THREE.Mesh(new THREE.TorusGeometry(0.15,0.028,10,28),mat.steel),false);d.position.set(w[0],y,w[1]);d.rotation.y=Math.PI/2});
-box(null,560,203,600,222,1.5,0.7,gloss,false,false); // inverter cupboard
+// ---------- guest WC: wall-hung WC with boxed cistern, small floating basin by the door, washer-dryer in a tall cupboard ----------
+{const sanW=M(0xfafaf8,{roughness:.15}),brushed=M(0x9a9da0,{metalness:.85,roughness:.35});
+ box(null,553,222,565,272,0,1.1,micro,true);box(null,552.5,221,566,273,1.1,0.03,micro,false);                 // boxed cistern + shelf
+ {const g=at(null,565,247,'+u');const bowl=new THREE.Mesh(new THREE.SphereGeometry(1,28,18),sanW);bowl.scale.set(0.18,0.13,0.26);bowl.position.set(0,0.33,0.25);bowl.castShadow=true;g.add(bowl);
+  lb(g,0,0.2,0.06,0.3,0.26,0.12,sanW,0.04);const seat=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.02,28),sanW);seat.scale.set(0.18,1,0.24);seat.position.set(0,0.46,0.26);g.add(seat);blob(null,565,232,597,262,0.25,0)}
+ {const w=W(565.2,247);const p=add(new THREE.Mesh(new THREE.BoxGeometry(0.01,0.15,0.22),brushed),false);p.position.set(w[0],0.95,w[1])}
+ {const g=at(null,559,226);vase(g,0,1.13,0,0.12,FM2.ceram)}
+ box(null,553,293,574,323,0.55,0.28,M(0xffffff,{map:rep(T.oakPl,1,0.4),roughness:.55}),true);box(null,552.5,292.5,575,323.5,0.83,0.035,micro,false);
+ {const w=W(564,308);const b=add(new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.12,0.11,28),sanW));b.position.set(w[0],0.92,w[1]);
+  const wt=onWall(null,550,200,550,394,-1,6,108);lb(wt,0,1.1,0.07,0.022,0.022,0.13,brushed,0.005);lb(wt,0,1.15,0.01,0.05,0.05,0.02,brushed,0.01);
+  const m=add(new THREE.Mesh(new THREE.CircleGeometry(0.24,40),M(0xdfe4e6,{metalness:1,roughness:.04,envMapIntensity:1.6})),false);const wm=W(553.2,308);m.position.set(wm[0],1.5,wm[1]);m.rotation.y=Math.PI/2;
+  const r=onWall(null,550,200,550,394,-1,6,128);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.008,8,24),brushed);ring.position.set(0,1.05,0.05);r.add(ring);lb(r,0,0.95,0.06,0.12,0.22,0.02,FM2.towel,0.01)}
+ box(null,612,250,651,302,0,2.3,M(0xeceae6,{roughness:.42}),true);box(null,611.6,276,612,276.6,0.06,2.2,M(0xc9c6c0),false,false);box(null,611.6,250.5,612,301.5,1.75,0.006,M(0xc9c6c0),false,false); // tall cupboard: washer-dryer + inverter
+ bathMat(null,575,262,600,295);}
 
 // ---------- bathroom ----------
 box(null,656,206,706,325,0,0.02,microD,false,false);
@@ -181,10 +189,10 @@ function lounger(f,u1,v1,u2,v2,fc){const {g,w,d}=fit(f,u1,v1,u2,v2,fc);blob(f,u1
   const tw=lb(g,0,0.4,0.3,w-0.1,0.02,0.5,FM2.towelG,0.01);return g}
 lounger(null,513,668,548,795,'+v');lounger(null,556,668,592,795,'+v');
 cyl(null,685,726,0.5,0,0.38,M(0xb9ad9b,{bumpMap:T.weave,bumpScale:.004,roughness:1}),0.46,36);              // round outdoor ottoman
-{const o=cyl(null,774,700,0.425,0.36,0.04,teak,0.425,40);o.scale.x=1.82;const l=cyl(null,774,700,0.06,0,0.36,mat.dark);} // oval coffee table
+sofaPiece(null,722,666,826,730,'+v','both',2,M(0xc9c6bf,{bumpMap:T.weave,bumpScale:.003,roughness:1}));   // low deep lounge sofa (plan oval, photo: covered grey lounge)
 cyl(null,738,770,0.33,0,0.42,outSeat,0.33,28);cyl(null,779,770,0.32,0,0.42,outSeat,0.32,28);
 // outdoor couch against the east screen, facing the oval table
-sofaPiece(null,926,708,970,832,'-u','both',3,outSeat);
+
 // braai against the west wall behind the outdoor table
 {const ssB=M(0xbfc3c6,{metalness:.85,roughness:.3}),blk=M(0x1b1b1b,{roughness:.5});
  box(null,189,752,223,818,-0.05,0.9,ssB,true);for(let y=758;y<818;y+=22)box(null,223,y,223.6,y+18,0.1,0.7,M(0xaeb2b5,{metalness:.85,roughness:.35}),false,false);
