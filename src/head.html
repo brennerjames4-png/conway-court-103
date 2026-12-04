@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Conway Court · Unit 103 · 3D walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, architectural, like a developer's sales-suite model
+   IDEA: an architect's model you can lift the roof off and step into
+   PICTURE: the full-bleed 3D apartment, ground storey, Conway Court, Bantry Bay
+   COLOUR and TYPE: warm plaster, oak and porcelain, walnut accent; Archivo
+   LAYOUT: model fills the screen, slim glass bars top and bottom for controls */
+:root{color-scheme:light;--ink:#1d1b19;--glass:rgba(255,255,255,.86);--accent:#5a4636}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#cfdbe4;color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{display:block;touch-action:none}
+.bar{position:fixed;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none;z-index:5}
+.bar>*{pointer-events:auto}
+#top{top:max(12px,env(safe-area-inset-top))}
+#bot{bottom:max(12px,env(safe-area-inset-bottom));justify-content:center}
+.pill{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;box-shadow:0 4px 18px rgba(40,30,20,.14)}
+#room b{font-weight:800;font-size:17px;display:block}
+#room span{font-size:14px;opacity:.75}
+button,select{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:0 16px;background:var(--glass);color:var(--ink);box-shadow:0 4px 18px rgba(40,30,20,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+button.on{background:var(--accent);color:#fff}
+button:focus-visible,select:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+select{max-width:52vw}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:8;padding:16px 18px}
+#help h1{font:800 20px/1.1 Archivo,sans-serif;margin:0 0 8px}
+#help p{margin:5px 0;font-size:14px;line-height:1.35}
+#help small{display:block;margin-top:10px;opacity:.65;font-size:13px}
+#help button{margin-top:12px;width:100%;background:var(--accent);color:#fff;position:sticky;bottom:0}
+#sunp{position:fixed;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);width:min(320px,calc(100vw - 24px));z-index:5;display:grid;gap:6px}
+#sunp label{font-weight:600;font-size:14px}#sunp select{max-width:none;width:100%}
+#sunp .row{display:flex;gap:8px;align-items:center;justify-content:space-between}#sunp .row button{flex:1;box-shadow:none;background:rgba(0,0,0,.06)}#sunp .row button.on{background:var(--accent);color:#fff}
+#sunp output{font:800 20px Archivo,sans-serif}#sunp input{width:100%;height:32px;accent-color:#5a4636}
+#sunInfo{margin:2px 0 0;font-size:13px;opacity:.8}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:600 16px Archivo,sans-serif;z-index:7;background:#cfdbe4}
+#joy{position:fixed;left:24px;bottom:96px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.75);display:none;z-index:4;touch-action:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(90,70,54,.85)}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(0,0,0,.35);display:none;z-index:3;pointer-events:none}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="load">Building the apartment…</div>
+<div id="top" class="bar">
+  <div id="room" class="pill"><b>Overview</b><span>Drag to rotate · tap a floor to step in</span></div>
+</div>
+<div id="bot" class="bar">
+  <button id="bOver" class="on">Overview</button>
+  <button id="bWalk">Walk</button>
+  <button id="bFollow">Follow</button>
+  <select id="go" aria-label="Jump to room"><option value="">Go to room…</option></select>
+  <button id="bFurn" class="on">Furnished</button>
+  <button id="bSun">Sun &amp; time</button>
+  <button id="bHelp" aria-label="Help">?</button>
+</div>
+<div id="sunp" class="pill hide">
+  <div class="row"><label for="tR">Time of day</label><output id="tOut">14:00</output></div>
+  <input type="range" id="tR" min="0" max="23.75" step="0.25" aria-label="Time of day">
+  <div class="row"><button id="bPlay">Play the day</button><button id="bNow">Now</button></div>
+  <label for="mS">Month</label>
+  <select id="mS"><option value="0">January · summer</option><option value="1">February · summer</option><option value="2">March · autumn</option><option value="3">April · autumn</option><option value="4">May · autumn</option><option value="5">June · winter</option><option value="6">July · winter</option><option value="7">August · winter</option><option value="8">September · spring</option><option value="9">October · spring</option><option value="10">November · spring</option><option value="11">December · summer</option></select>
+    <label>Lights</label>
+  <div class="row seg"><button data-l="auto" class="on">Auto</button><button data-l="on">On</button><button data-l="off">Off</button></div>
+  <p id="sunInfo"></p>
+</div>
+<div id="help" class="pill">
+  <h1>Walk through the apartment</h1>
+  <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, tap a floor to step in. On a keyboard, arrow keys move the camera over the rooms and + / − zoom.</p>
+  <p><b>Walk / Follow:</b> joystick or W A S D to move, drag to look. Follow shows a person from behind, like a game.</p>
+  <p><b>Views:</b> under "Go to room" you can also jump to three outside viewpoints: across the bay from Seacliff Rd &amp; Beach Rd, the road front on Victoria Rd, and up from the rocks. Drag to look around, scroll or pinch to zoom.</p><p><b>Sun &amp; time:</b> real sun for Bantry Bay by hour and month. The patio faces north-north-west over the rocks and the Atlantic.</p>
+  <small>Unit 103, Conway Court, 42 Victoria Road, Bantry Bay (Erf 81). Walls, openings, kitchen, bathrooms and furniture follow the NCK alterations plan of 26 July 2024 (drawing 2024/Brenner-101/G). Kitchen, bar wall and bedroom wardrobes follow the designer renders (2024 and Feb 2026); the patio, shutters, frameless doors, awning, oak floors, bay chair and boxed beam follow photos of the flat as built (2026). Switch the loose furniture off with "Empty". Conway Court (4 storeys to the sea, 3 to Victoria Rd, terracotta roof and brick chimneys), the stepped Nautilus block under the patio, the Bantry Bay cove and its neighbours follow satellite and Street View imagery (Sep 2026) and are approximate.</small>
+  <button id="hClose">Start</button>
+</div>
+<div id="joy"><div id="knob"></div></div>
+<div id="cross"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
