@@ -163,10 +163,15 @@ cyl(null,324,511,0.4,0.36,0.03,FM2.oakV,0.4,40);cyl(null,324,511,0.05,0,0.36,mat
 // tall oak plank cupboard against the pier between the bay and the patio doors (being fitted in the photos)
 {const oakK2=M(0xffffff,{map:rep(T.oakPl,1,1),roughness:.55});box(null,440,560,478,595,0,2.3,oakK2,true);for(let x=449.5;x<478;x+=9.5)box(null,x-0.2,560,x+0.2,559.5,0.02,2.26,M(0x6b5038),false,false)}
 plantReal(null,405,662,1.15,'tall');plantReal(null,298,664,0.8,'bush');
-box(null,577,439,605,564,0.12,0.36,mat.walnut,true);box(null,577,439,605,564,0.48,0.03,FM2.oakV,false);   // unit below TV
+// cabinet under the TV: night blue, straight front with both ends curved round, on four short legs, top 15 cm below the TV
+{const nb=M(0x33476a,{roughness:.45}),R=0.225,y0=0.1,h=0.8,cx=591;
+ box(null,577,453,605,550,y0,h,nb,true);[453,550].forEach(y=>{const c=cyl(null,cx,y,R,y0,h,nb,R,40)});
+ [478.5,501.5,525.5].forEach(y=>box(null,576.6,y-0.25,577,y+0.25,y0+0.03,h-0.06,M(0x2c3e58,{roughness:.5}),false,false));
+ [[583,447],[599,447],[583,556],[599,556]].forEach(([x,y])=>cyl(null,x,y,0.018,0,y0,M(0x1e2a3c,{roughness:.4}),0.014,10));
+ solids.push([...W(577,453),...W(577,550)]);}
 {const sg=seg(null,616,336,616,609);slab(sg,98,232,(17/2+0.02/S),0.03,0.6,1.9,mat.walnut,false)}       // TV surround
 tv(null,616,336,616,609,1,17+2.6,165,1.4,1.05);
-{const g=at(null,592,460);vase(g,0,0.51,0,0.28,FM2.ceram);books(g,0,0.51,0.18,4,Math.PI/2)}
+{const g=at(null,592,462);vase(g,0,0.9,0,0.28,FM2.ceram);books(g,0,0.9,0.22,4,Math.PI/2)}
 art(null,219,191,219,609,-1,PW,236,312,0.95,1.5,1,['#1f4fb8','#2a63d6','#e3c9b0','#c88f6a']);
 {const p=W(250,425);cyl(null,250,425,0.14,0,0.03,mat.dark);cyl(null,250,425,0.012,0.03,1.5,mat.dark);const sh=add(new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.21,0.26,24,1,true),mat.shade),false);sh.position.set(p[0],1.62,p[1])}
 
