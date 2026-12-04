@@ -164,9 +164,9 @@ cyl(null,324,511,0.4,0.36,0.03,FM2.oakV,0.4,40);cyl(null,324,511,0.05,0,0.36,mat
 {const oakK2=M(0xffffff,{map:rep(T.oakPl,1,1),roughness:.55});box(null,440,560,478,595,0,2.3,oakK2,true);for(let x=449.5;x<478;x+=9.5)box(null,x-0.2,560,x+0.2,559.5,0.02,2.26,M(0x6b5038),false,false)}
 plantReal(null,405,662,1.15,'tall');plantReal(null,298,664,0.8,'bush');
 // cabinet under the TV: night blue, straight front with both ends curved round, on four short legs, top 15 cm below the TV
-{const nb=M(0x33476a,{roughness:.45}),R=0.225,y0=0.1,h=0.8,cx=591;
+{const nb=M(0x0d1628,{roughness:.6}),R=0.225,y0=0.1,h=0.8,cx=591;
  box(null,577,453,605,550,y0,h,nb,true);[453,550].forEach(y=>{const c=cyl(null,cx,y,R,y0,h,nb,R,40)});
- [478.5,501.5,525.5].forEach(y=>box(null,576.6,y-0.25,577,y+0.25,y0+0.03,h-0.06,M(0x2c3e58,{roughness:.5}),false,false));
+ [478.5,501.5,525.5].forEach(y=>box(null,576.6,y-0.25,577,y+0.25,y0+0.03,h-0.06,M(0x070c18,{roughness:.5}),false,false));
  [[583,447],[599,447],[583,556],[599,556]].forEach(([x,y])=>cyl(null,x,y,0.018,0,y0,M(0x1e2a3c,{roughness:.4}),0.014,10));
  solids.push([...W(577,453),...W(577,550)]);}
 {const sg=seg(null,616,336,616,609);slab(sg,98,232,(17/2+0.02/S),0.03,0.6,1.9,mat.walnut,false)}       // TV surround
